@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แปลการ์ตูนไทย</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="header-row">
+      <div class="title-wrap">
+        <span class="badge">TH</span>
+        <div class="title-text">
+          <h1 id="chapterTitle">แปลการ์ตูนไทย</h1>
+          <p id="statusSubtitle">พร้อมดึงภาพจากหน้าเว็บปัจจุบัน</p>
+        </div>
+      </div>
+      <button id="settingsBtn" class="icon-btn" title="ตั้งค่า API Key">⚙️</button>
+    </div>
+
+    <div id="settingsPanel" class="settings-panel hidden">
+      <label class="field">
+        <span>Gemini API Key (Free Tier จาก Google AI Studio)</span>
+        <input id="apiKeyInput" type="password" placeholder="AIzaSy..." autocomplete="off" />
+      </label>
+
+      <div class="field-row">
+        <label class="field">
+          <span>Model (ดึงรุ่นล่าสุดจาก API)</span>
+          <div style="display:flex; gap:4px;">
+            <select id="modelSelect" style="flex:1; min-width:0;">
+              <option value="gemini-2.5-flash">gemini-2.5-flash (แนะนำ)</option>
+              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+              <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+            </select>
+            <button id="refreshModelsBtn" type="button" class="icon-btn" style="width:28px;height:28px;font-size:12px;" title="ดึงรายชื่อรุ่นทั้งหมดจาก API">🔄</button>
+          </div>
+        </label>
+
+        <label class="field" style="max-width:110px;">
+          <span>หน่วงเวลา (วินาที/ภาพ)</span>
+          <input id="delayInput" type="number" min="1" max="30" step="0.5" value="4" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>ขนาดฟอนต์ไทย (<span id="fontScaleVal">100%</span>)</span>
+        <input id="fontScaleInput" type="range" min="70" max="200" value="100" />
+      </label>
+
+      <div class="settings-actions">
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer" class="link-btn">ขอ API Key ฟรี ↗</a>
+        <button id="saveSettingsBtn" class="btn btn-primary btn-sm">บันทึก</button>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar-bg">
+        <div id="progressBarFill" class="progress-bar-fill" style="width: 0%"></div>
+      </div>
+      <span id="progressPercent" class="progress-percent">0%</span>
+    </div>
+
+    <div class="controls-row">
+      <span id="pageCounter" class="page-counter">0 / 0 รูป</span>
+      <div class="btn-group">
+        <button id="startBtn" class="btn btn-primary">เริ่มแปลหน้านี้</button>
+        <button id="stopBtn" class="btn btn-danger hidden">หยุด</button>
+        <button id="toggleOriginalBtn" class="btn btn-secondary" disabled>ดูต้นฉบับ</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="readerContainer" class="reader-container">
+    <div id="emptyState" class="empty-state">
+      <div class="empty-icon">📖</div>
+      <h2>เปิดหน้ามังงะ/มังฮวา แล้วกด "เริ่มแปลหน้านี้"</h2>
+      <p>
+        1. กดปุ่ม ⚙️ ด้านบนเพื่อใส่ <strong>Gemini API Key</strong> ฟรี<br />
+        2. เลื่อนดูหน้าเว็บการ์ตูนให้รูปโหลดครบ (ถ้าเว็บเป็น Lazy Load)<br />
+        3. กด <strong>เริ่มแปลหน้านี้</strong> ระบบจะทยอยแปลและแสดงผลที่นี่
+      </p>
+    </div>
+  </main>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
