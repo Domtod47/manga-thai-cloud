@@ -1,0 +1,19 @@
+# Python virtual environments & caches
+backend/venv/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Downloaded binaries (e.g. cloudflared)
+backend/cloudflared.exe
+*.exe
+
+# OS / IDE junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+.env
