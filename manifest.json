@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Manga Thai Translator (24/7 Cloud + Local)",
+  "version": "1.1.0",
+  "description": "แปลการ์ตูน มังงะ มังฮวา และซับไทยวิดีโอ ฟรี 24 ชม. (Groq/OpenRouter/Gemini + Cloud OCR) และรองรับ Ollama/OpenCode Local",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_title": "เปิด/ปิด แถบแปลการ์ตูนไทย"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
