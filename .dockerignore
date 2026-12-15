@@ -1,0 +1,8 @@
+backend/venv
+venv
+__pycache__
+*.pyc
+backend/cloudflared.exe
+.git
+.gitignore
+*.bat
